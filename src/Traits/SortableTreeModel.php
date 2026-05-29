@@ -38,9 +38,9 @@ trait SortableTreeModel
         return $relation->orderBy($this->getSortOrderColumn());
     }
 
-    public function scopeRoot(): Builder
+    public function scopeRoot(Builder $query): Builder
     {
-        return $this->whereNull($this->getParentColumn());
+        return $query->whereNull($this->getParentColumn());
     }
 
     public function parent(): BelongsTo
