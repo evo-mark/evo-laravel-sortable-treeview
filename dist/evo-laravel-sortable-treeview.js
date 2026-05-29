@@ -3547,7 +3547,13 @@ var Lo = (e, t) => Io(e, (e, n, r) => (De(n, t[r]) || (e[r] = n), e), {}), Ro = 
 }), Yo = {
 	ref: "treeview",
 	class: "evo-sortable-treeview"
-}, Xo = { class: "evo-sortable-treeview__header" }, Zo = /* @__PURE__ */ Object.assign({ name: "EvoSortableTreeview" }, {
+}, Xo = {
+	key: 0,
+	class: "evo-sortable-treeview__header"
+}, Zo = {
+	key: 1,
+	class: "evo-sortable-treeview__header--empty"
+}, Qo = /* @__PURE__ */ Object.assign({ name: "EvoSortableTreeview" }, {
 	__name: "SortableTreeview",
 	props: {
 		model: {
@@ -3573,11 +3579,11 @@ var Lo = (e, t) => Io(e, (e, n, r) => (De(n, t[r]) || (e[r] = n), e), {}), Ro = 
 		"error"
 	],
 	setup(t, { emit: n }) {
-		let r = fe(), i = n, o = t, s = a(() => typeof o.model == "string" ? Me().props[o.model] : o.model), u = a(() => s.value?.config ?? {}), d = a(() => s.value?.headers ?? []), p = a(() => s.value?.data ?? s.value), m = k(p.value);
-		ge(p, (e) => {
-			m.value = e;
+		let r = fe(), i = n, o = t, s = a(() => typeof o.model == "string" ? Me().props[o.model] : o.model), l = a(() => s.value?.config ?? {}), u = a(() => s.value?.headers ?? []), d = a(() => s.value?.data ?? s.value), p = k(d.value);
+		ge(d, (e) => {
+			p.value = e;
 		});
-		let h = k(/* @__PURE__ */ new Map()), g = a(() => Array.from(h.value.values()).reduce((e, t) => {
+		let m = k(/* @__PURE__ */ new Map()), h = a(() => Array.from(m.value.values()).reduce((e, t) => {
 			for (let n in t.value) {
 				let r = t.value[n] ?? 0;
 				(!e[n] || r > e[n]) && (e[n] = r);
@@ -3586,7 +3592,7 @@ var Lo = (e, t) => Io(e, (e, n, r) => (De(n, t[r]) || (e[r] = n), e), {}), Ro = 
 		}, []));
 		return te(Ne, {
 			group: r,
-			config: u,
+			config: l,
 			treeProps: a(() => ke(o, [
 				"itemChildren",
 				"itemChildrenCount",
@@ -3598,20 +3604,20 @@ var Lo = (e, t) => Io(e, (e, n, r) => (De(n, t[r]) || (e[r] = n), e), {}), Ro = 
 				"model"
 			])),
 			registerItem: (e, t) => {
-				h.value.set(e, t);
+				m.value.set(e, t);
 			},
 			emit(e, t) {
 				i(e, t);
 			},
 			onSorted: (e, t) => {
-				let n = e.map((e) => e[u.value.itemValue]) ?? [];
+				let n = e.map((e) => e[l.value.itemValue]) ?? [];
 				return i("sorted", {
 					parentId: t,
 					ids: n,
 					$event: e
 				}), we({
-					url: u.value.updateSortOrderRoute,
-					method: u.value.updateSortOrderMethod,
+					url: l.value.updateSortOrderRoute,
+					method: l.value.updateSortOrderMethod,
 					data: {
 						model: s.value.modelClass,
 						parent_id: t,
@@ -3626,25 +3632,25 @@ var Lo = (e, t) => Io(e, (e, n, r) => (De(n, t[r]) || (e[r] = n), e), {}), Ro = 
 				});
 			},
 			onLoadChildren: (e) => we({
-				url: u.value.loadChildrenRoute,
-				method: u.value.loadChildrenMethod,
+				url: l.value.loadChildrenRoute,
+				method: l.value.loadChildrenMethod,
 				params: {
 					model: s.value.modelClass,
-					model_id: e[u.value.itemValue]
+					model_id: e[l.value.itemValue]
 				},
 				withCredentials: !0
 			})
-		}), (t, n) => (O(), c("div", Yo, [l("header", Xo, [ae(t.$slots, "header", {}, () => [(O(!0), c(e, null, ie(d.value, (e, t) => (O(), c("div", {
+		}), (t, n) => (O(), c("div", Yo, [p.value?.length > 0 ? (O(), c("header", Xo, [ae(t.$slots, "header", {}, () => [(O(!0), c(e, null, ie(u.value, (e, t) => (O(), c("div", {
 			key: e.value,
 			class: "evo-sortable-treeview__header--text",
 			style: C({
-				width: `${g.value[t]}px`,
+				width: `${h.value[t]}px`,
 				textAlign: e.align ?? "left"
 			})
-		}, ce(e.title), 5))), 128))])]), f(j(Ae), { slots: t.$slots }, {
+		}, ce(e.title), 5))), 128))])])) : (O(), c("header", Zo, " No items found ")), f(j(Ae), { slots: t.$slots }, {
 			default: ve(() => [f(Jo, {
-				modelValue: m.value,
-				"onUpdate:modelValue": n[0] ||= (e) => m.value = e,
+				modelValue: p.value,
+				"onUpdate:modelValue": n[0] ||= (e) => p.value = e,
 				depth: 0,
 				"is-expanded": ""
 			}, null, 8, ["modelValue"])]),
@@ -3653,4 +3659,4 @@ var Lo = (e, t) => Io(e, (e, n, r) => (De(n, t[r]) || (e[r] = n), e), {}), Ro = 
 	}
 });
 //#endregion
-export { Zo as EvoSortableTreeview };
+export { Qo as EvoSortableTreeview };
