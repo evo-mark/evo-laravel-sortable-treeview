@@ -1,6 +1,6 @@
 <template>
 	<div ref="treeview" class="evo-sortable-treeview">
-		<header class="evo-sortable-treeview__header">
+		<header v-if="modelValue?.length > 0" class="evo-sortable-treeview__header">
 			<slot name="header">
 				<div
 					v-for="(header, index) in headers"
@@ -14,6 +14,9 @@
 					{{ header.title }}
 				</div>
 			</slot>
+		</header>
+		<header v-else class="evo-sortable-treeview__header--empty">
+			No items found
 		</header>
 		<ForwardSlots :slots="$slots">
 			<SortableTreeviewChildren v-model="modelValue" :depth="0" is-expanded></SortableTreeviewChildren>
@@ -133,5 +136,9 @@ provide(SORTABLE_TREEVIEW, {
 }
 .evo-sortable-treeview__header--text {
 	white-space: nowrap;
+}
+.evo-sortable-treeview__header--empty {
+	display: flex;
+	justify-content: center;
 }
 </style>
