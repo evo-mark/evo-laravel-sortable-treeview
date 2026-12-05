@@ -1,0 +1,1 @@
+throw Error(`Could not resolve "@vue/devtools-api" imported by "@vuetify/v0". Is it installed?`);
