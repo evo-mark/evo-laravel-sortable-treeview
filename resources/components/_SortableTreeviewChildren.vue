@@ -56,8 +56,7 @@ const itemValue = computed(() => context.config.value.itemValue);
 const draggableProps = computed(() => ({
 	class: "evo-sortable-treeview__drag-area",
 	style: {
-		minHeight: props.isEmpty ? "1px" : "",
-		paddingLeft: props.parentId ? "1rem" : "0px"
+		minHeight: props.isEmpty ? "1px" : ""
 	},
 	tag: "ul",
 	group: context.group,
@@ -69,6 +68,11 @@ const draggableProps = computed(() => ({
 
 <style>
 .evo-sortable-treeview__drag-area {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
 	list-style-type: none;
+	padding: 0;
+	margin: 0;
 }
 </style>

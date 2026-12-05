@@ -1,5 +1,5 @@
 <template>
-	<div ref="treeview" class="evo-sortable-treeview">
+	<div ref="treeview" class="evo-sortable-treeview" :style="{ gridTemplateColumns }">
 		<header v-if="modelValue?.length > 0" class="evo-sortable-treeview__header">
 			<slot name="header">
 				<div
@@ -7,7 +7,7 @@
 					:key="header.value"
 					class="evo-sortable-treeview__header--text"
 					:style="{
-						width: `${columnMaximums[index]}px`,
+						gridColumn: index + 2,
 						textAlign: header.align ?? 'left'
 					}"
 				>
@@ -68,26 +68,14 @@ watch(modelData, (data) => {
 	modelValue.value = data;
 });
 
-const itemWidths = ref(new Map());
-const columnMaximums = computed(() => {
-	return Array.from(itemWidths.value.values()).reduce((acc, curr) => {
-		for (const i in curr.value) {
-			const width = curr.value[i] ?? 0;
-			if (!acc[i] || width > acc[i]) {
-				acc[i] = width;
-			}
-		}
-		return acc;
-	}, []);
-});
+const gridTemplateColumns = computed(() =>
+	["minmax(min-content, 1fr)", ...headers.value.map((h) => h.width ?? "max-content")].join(" ")
+);
 
 provide(SORTABLE_TREEVIEW, {
 	group: id,
 	config,
 	treeProps: computed(() => pick(props, ["itemChildren", "itemChildrenCount", "itemTitle", "itemValue", "useInertia", "router", "reload", "model"])),
-	registerItem: (id, widthsReactive) => {
-		itemWidths.value.set(id, widthsReactive);
-	},
 	emit(key, payload) {
 		emit(key, payload);
 	},
@@ -129,15 +117,20 @@ provide(SORTABLE_TREEVIEW, {
 </script>
 
 <style>
-.evo-sortable-treeview__header {
-	display: flex;
-	justify-content: flex-end;
+.evo-sortable-treeview {
+	display: grid;
 	padding-right: 0.5rem;
+}
+.evo-sortable-treeview__header {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
 }
 .evo-sortable-treeview__header--text {
 	white-space: nowrap;
 }
 .evo-sortable-treeview__header--empty {
+	grid-column: 1 / -1;
 	display: flex;
 	justify-content: center;
 }

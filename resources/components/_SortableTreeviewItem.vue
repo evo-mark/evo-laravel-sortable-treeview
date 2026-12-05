@@ -1,5 +1,5 @@
 <template>
-	<li class="evo-sortable-treeview__item">
+	<li class="evo-sortable-treeview__item" :style="{ '--evo-depth': props.depth }">
 		<div class="evo-sortable-treeview__item-content">
 			<div ref="item" class="evo-sortable-treeview__actions">
 				<div
@@ -37,7 +37,7 @@
 					<slot name="item.append-title" :item="props.item"></slot>
 				</div>
 			</div>
-			<div class="d-flex align-center flex items-center" ref="columns">
+			<div class="evo-sortable-treeview__columns">
 				<slot name="item.columns" :item="data"></slot>
 			</div>
 		</div>
@@ -58,12 +58,11 @@ import SvgIcon from "vue3-icon";
 import { syncRef } from "@vueuse/core";
 import { VBtn } from "vuetify/components";
 import { SORTABLE_TREEVIEW } from "./keys";
-import { useElementSize } from "@vueuse/core";
 import { useApiSync } from "../composables/useApiSync";
 import { ForwardSlots } from "@evomark/vue-forward-slots";
 import { mdiChevronRight, mdiDragVertical } from "@mdi/js";
 import SortableTreeviewChildren from "./_SortableTreeviewChildren.vue";
-import { useId, inject, useTemplateRef, computed, ref, watch } from "vue";
+import { inject, computed, ref } from "vue";
 import { router } from "@inertiajs/vue3";
 
 defineOptions({
@@ -81,8 +80,6 @@ const props = defineProps({
 	},
 });
 
-const id = useId();
-const columnsRef = useTemplateRef("columns");
 const context = inject(SORTABLE_TREEVIEW);
 const itemTitle = computed(() => context.config.value.itemTitle);
 const itemValue = computed(() => context.config.value.itemValue);
@@ -108,28 +105,6 @@ const { data, error } = useApiSync(() => props.item, {
 			[context.treeProps.value.model] : 
 			undefined 
 });
-
-/* *********************************************************
- * WIDTH
- ********************************************************* */
-const columnWidths = ref([]);
-const { width: columsContainerWidth } = useElementSize(columnsRef);
-
-watch(
-	columsContainerWidth,
-	(v) => {
-		if (!columnsRef.value) return [];
-		columnWidths.value = Array.from(columnsRef.value?.children).map((el) => {
-			const { width } = el.getBoundingClientRect();
-			return width;
-		});
-	},
-	{
-		immediate: true,
-	},
-);
-const { registerItem } = inject(SORTABLE_TREEVIEW);
-registerItem(id, columnWidths);
 
 const _children = ref([]);
 const hasChildren = computed(() => {
@@ -177,17 +152,29 @@ const onExpandToggle = () => {
 
 <style>
 .evo-sortable-treeview__item {
-}
-.evo-sortable-treeview__item-content {
-	display: flex;
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
 	align-items: center;
-	justify-content: space-between;
-	padding-right: 0.5rem;
+}
+/* Wrappers drop out of the box tree so their children are items of the li subgrid */
+.evo-sortable-treeview__item-content,
+.evo-sortable-treeview__columns {
+	display: contents;
 }
 .evo-sortable-treeview__actions {
+	grid-column: 1;
+	grid-row: 1;
 	min-height: 40px;
 	display: flex;
 	align-items: center;
+	padding-left: calc(var(--evo-depth, 0) * 1rem);
+}
+.evo-sortable-treeview__columns > * {
+	grid-row: 1;
+}
+.evo-sortable-treeview__item > .evo-sortable-treeview__drag-area {
+	grid-row: 2;
 }
 
 .evo-sortable-treeview__action-expand {

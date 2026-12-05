@@ -124,3 +124,20 @@ The following slots are available inside the SortableTreeview component:
 | item.title         | `{ item, title }` | Main title content for the item. Defaults to displaying `item[itemTitle]`.  |
 | item.append-title  | `{ item }`        | Rendered after the main item title. Useful for actions, tags, or metadata.  |
 | item.columns       | `{ item }`        | Renders additional column content aligned to the right of the item.         |
+
+### Columns
+
+Columns are laid out with a CSS grid (using `subgrid`), so the header and every row share the same column tracks, including nested rows.
+
+- Render **one element per header** inside `item.columns`. Each top-level element becomes one cell, in header order.
+- Column widths are sized to their content by default. Give a header a `width` (any CSS track size, e.g. `"120px"` or `"1fr"`) to fix it:
+
+```php
+->setHeaders([
+    ['value' => 'status', 'title' => 'Status', 'width' => '120px'],
+    ['value' => 'actions', 'title' => 'Actions'],
+])
+```
+
+- `align` on a header only aligns the header text. Align the cell content yourself.
+- If you override the `header` slot, render one element per column so it lines up with the grid. Browsers need `subgrid` support (Chrome 117+, Safari 16+, Firefox 71+).
